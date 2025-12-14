@@ -1,0 +1,216 @@
+body {
+    background-image: url("digital.jpeg");
+    /* Keep this to make the background responsive */
+    background-size: cover; 
+    /* NEW FIX: Force the body width to 100% of the viewport width */
+    width: 100vw; 
+    /* NEW FIX: Prevent any element from creating a horizontal scrollbar */
+    overflow-x: hidden; 
+    /* Add this if you don't want extra margin */
+    margin: 0;
+}
+
+    h1 {
+      border: dashed;
+      padding: 5px;
+      height: auto;
+      width: 258px;
+      color: lightskyblue;
+    }
+    button {
+      margin: auto;
+      margin-top: 31px;
+      display: block;
+      border: none;
+      cursor: pointer;
+      border-radius: 15px;
+      font-size: 25px;
+    }
+    
+    /* black x button inside "flex-container" */
+    .close {
+      margin: 0;
+      margin-bottom: 5px;
+      transform: translate(500%);
+      border: none;
+      outline: none;
+      background: none;
+      font-size: 1.5rem;
+      font-weight: bold;
+
+    }
+
+    #flex-container {
+      position: fixed;
+      top: 10%;
+      left: 13.5%;
+      transform: translate(-50%, -50%);
+      flex-direction: column;
+      align-items: center;
+      border: 3px solid silver;
+      border-radius: 10px;
+      z-index: 10;
+      background-color: lightskyblue;
+      
+    }
+
+      input[type=submit] {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      
+      /* Center the button */
+      display: block;
+      margin: auto;
+    }
+
+    /* zoom effect */
+
+    .open.button {
+      transition: transform 0.5s;
+    }
+    
+    .open.button:hover {
+      transform: scale(1.1);
+    }
+
+  /* Hide/Show the bookmark modal */
+ 
+/* if you delete flex-grid-container it will make flex-grid disappear */
+   /* Update .flex-grid-container */
+/* --- Global Styles for .T-B-C (Used in the input dialog) --- */
+.T-B-C {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end; /* Puts "Read" label on the right of the switch */
+  align-items: center;
+}
+
+/* --- Styles for the Submitted Book Mark (.flex-grid) --- */
+
+/* Fix the layout of the dynamic book mark */
+.flex-grid {
+  display: flex;
+  /* Keep column direction for vertical stacking of Title, Author, Pages, Toggle, Remove */
+  flex-direction: column;
+  justify-content: flex-start; /* Start items from the top */
+  align-items: center; /* Center items horizontally within the modal */
+  border: 3px solid silver;
+  border-radius: 10px;
+  background-color: lightskyblue;
+  width: 150px;
+  height: 215px;
+  position: relative; /* Context for absolute positioning of the remove button */
+  padding: 10px 0; /* changes size of T-B-C */
+}
+
+/* Ensure the container for multiple bookmarks wraps */
+.flex-grid-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+/* Fix spacing for content inside the .flex-grid modal (Title, Author, Pages) */
+.flex-grid .col {
+  text-align: center;
+  /* Use a margin for even spacing instead of padding-top on every element */
+  margin-bottom: 23px; /* moves read unread toggle button above remove button */
+  padding: 0; /* Resetting padding to avoid excessive space */
+}
+
+/* 🔑 The Fix: Target the .T-B-C *inside* the .flex-grid to adjust its layout */
+.flex-grid .T-B-C {
+  /* Overwrite the default .T-B-C style to center it within the modal */
+  justify-content: center; /* Center the entire toggle block horizontally */
+  margin-top: 10px; /* Add space between Pages and the toggle switch */
+  margin-bottom: 20px; /* Add space between the toggle switch and the remove button */
+}
+
+/* Keep the remove button at the very bottom, centered */
+.remove-button {
+  position: absolute;
+  bottom: 10px; /* Distance from the bottom of the .flex-grid */
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+  /* hide checkbox(toggle switch) */
+  .toggle-checkbox {
+    display: none;
+  }
+  
+  .T-B-C {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+  }
+ 
+  .toggle-button {
+    cursor: pointer;
+    text-indent: -9999px;
+    width: 50px;
+    height: 25px;
+    background: rgb(213, 210, 210);
+    display: block;
+    border-radius: 100px;
+    position: relative;
+    
+    /* toggle switch position */
+    margin: 0 auto;
+    margin-right: 10px;
+    margin-left: 10px;
+    
+  }
+
+  .toggle-button::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border-radius: 90px;
+    transition: 0.3s;
+  }
+
+  .toggle-checkbox:checked + .toggle-button {
+      background: #c4f033;
+  }
+
+  .toggle-checkbox:checked + .toggle-button::after {
+      left: calc(100% - 5px);
+      transform: translateX(-100%);
+      
+  }
+
+  /* labels & submit button position */
+
+  input[type="submit"] {
+    margin-top: 10px;
+  }
+
+  .unread-label {
+    margin-left: 10px;
+  }
+
+
+  /* test code */
+
+
+
+
+
+
+    

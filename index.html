@@ -1,0 +1,68 @@
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="main.js" defer></script>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="icon" href="digital.jpeg">
+        <title>Library - Odin Project 2</title>
+    </head>
+
+    <body>
+        <h1>Digital Book Mark</h1>
+
+        <button class="open button" onclick="openFlexContainer()">Book Mark +</button>
+
+        <dialog id="flex-container">
+            <button class="close button" onclick="closeFlexContainer()">×</button>
+            <form action="/" method="post" onsubmit="submitForm(event)">
+
+                <input type="text" id="title" name="title" placeholder="Title"><br><br>
+
+                <input type="text" id="author" name="author" placeholder="Author"><br><br>
+
+                <input type="number" id="pages" name="pages" placeholder="Pages"><br><br>
+
+                <div class="T-B-C">
+                    <label for="read">Read</label>
+                    <input type="checkbox" id="read" class="toggle-checkbox">
+                    <label for="read" class="toggle-button">
+                        <div class="toggle-button-circle"></div>
+                    </label>
+                    <label for="read">Unread</label>
+                </div>
+                <input type="submit" value="Submit">
+            </form>
+        </dialog>
+        
+        <!-- if you delete flex-grid-container it will make flex-grid disappear -->
+        <div class="flex-grid-container"></div>
+        <div class="flex-grid" style="display: none;">  <div class="col">
+                <span id="title-display"></span>
+            </div>
+            <div class="col">
+                <span id="author-display"></span>
+            </div>
+            <div class="col">
+            <span id="pages-display"></span>
+            </div>
+
+            <div class="T-B-C">
+                <label for="read2">Read</label>
+                <input type="checkbox" id="read2" class="toggle-checkbox">
+                <label for="read2" class="toggle-button">
+                    <div class="toggle-button-circle"></div>
+                </label>
+                <label for="read2">Unread</label>
+            </div>
+
+            <button class="remove-button">Remove</button>
+
+        </div>
+
+    </body>
+
+    </html>
